@@ -10,9 +10,9 @@ Overview:
 
 ### API calls and usage
 
-[API calls]()
+[API calls](./API)
 
 ### AT commands and usage examples
 
-[AT commands]()
+[AT commands](./AT-Commands)
 
