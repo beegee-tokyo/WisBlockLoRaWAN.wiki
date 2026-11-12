@@ -271,4 +271,4 @@ The vendored region definition for the 2.4 GHz band (`region_ww_2g4_defs.h`) con
 |---|---|
 | RAK3401 + RAK13702, sub-GHz | LoRa P2P, LoRa P2P to an SX1262 node, LoRaWAN OTAA join and uplinks (AS923-3) with ChirpStack, TTN and Actility |
 | RAK3401 + RAK13702, 2.4 GHz | LoRa P2P, LoRaWAN OTAA join, uplinks and Class A downlinks (RAK5148 gateway) |
-| RAK4631, RAK3312, RAK11310, RAK3401 + RAK13300 | LoRa P2P, LoRaWAN OTAA join and uplinks (US915, EU868, AU915, AS923-3) with Chirpstack, TTN, Loriot nd Actility. |
+| RAK4631, RAK3312, RAK11310, RAK3401 + RAK13300 | LoRa P2P, LoRaWAN OTAA join and uplinks (US915, EU868, AU915, AS923-3) with Chirpstack, TTN, Loriot and Actility. |
