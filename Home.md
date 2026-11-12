@@ -1,4 +1,4 @@
-Welcome to the WisBlockLoRaWAN wiki!
+Welcome to the WisBlockLoRaWAN Wiki!
 
 Here you can find information how to use the library with AT commands or with the API calls.
 
@@ -14,3 +14,10 @@ Here you can find information how to use the library with AT commands or with th
 
 [AT commands](./AT-Commands)
 
+### Common information about LoRaWAN
+
+[LoRaWAN List of channels & frequencies for different regions](List-of-channels-&-frequencies-for-different-regions.md)
+
+[LoRaWAN Datarate](Datarate.md)
+
+[LoRaWAN Max Packet Length](Packet-size.md)
