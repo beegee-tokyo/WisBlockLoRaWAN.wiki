@@ -6,7 +6,7 @@ Overview:
 
 ### Setup in Arduino IDE or PlatformIO for different WisBlock module combinations
 
-[Device Setup]()
+[Device Setup](./Device-Setup)
 
 ### API calls and usage
 
