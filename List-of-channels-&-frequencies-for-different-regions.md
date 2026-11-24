@@ -102,6 +102,30 @@ AS923-4 has only two default channels for the join process. Additional channels 
 | 17 | 918600000 | 35 | 922200000 | 53 | 925800000 | 71 | 927100000 |
 
 ---
+### Latin America
+### LA915
+_**REMARK**_  
+LA915 (also called LA915A) is an unofficial plan used by Everynet and other operators in Latin America. It is based on AU915. The library enables only the first 8 channels (CH0 - CH7) at start. Additional channels can be enabled with `AT+MASK` or by the LoRaWAN server after the join. Please confirm the plan with your network operator.
+
+| Channel | Frequency | Data rates |
+| :-:     | :-:       | :-:        |
+| 0       | 915200000 | DR0 - DR5  |
+| 1       | 915400000 | DR0 - DR5  |
+| 2       | 915600000 | DR0 - DR5  |
+| 3       | 915800000 | DR0 - DR5  |
+| 4       | 916000000 | DR0 - DR5  |
+| 5       | 916200000 | DR0 - DR5  |
+| 6       | 916400000 | DR0 - DR5  |
+| 7       | 916600000 | DR0 - DR5  |
+
+| Additional channels | Frequency |
+| :-: | :-: |
+| 8 - 63 (125 kHz, DR0 - DR5) | 915200000 + 200000 x channel, same as AU915 channels 8 - 63 |
+| 64 - 71 (500 kHz, DR6) | 915900000 + 1600000 x (channel - 64), same as AU915 channels 64 - 71 |
+
+Downlink RX1: 923300000 + 600000 x (uplink channel % 8). RX2: 923300000, DR8 (SF12, BW500).
+
+---
 ### China 470MHz
 ### CN470
 

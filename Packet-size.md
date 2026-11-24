@@ -3,27 +3,28 @@ The maximum size of a packet that you can send when using LoRaWAN depends on the
 
 ## An overview of packet size by datarate and region.
 
-| Datarate | EU868 | US915 | AU915 | KR920 | AS923   | IN865 | CN470 | EU433 | ISM2400 |
-| -------- | :-:   | :-:   | :-:   | :-:   | :-:     | :-:   | :-:   | :-:   | :-:     |
-| DR0      | 51    | 11    | 51    | 51    | 59/ND   | 51    | 51    | 51    | 59      |
-| DR1      | 51    | 53    | 51    | 51    | 59/ND   | 51    | 51    | 51    | 115     |
-| DR2      | 51    | 125   | 51    | 51    | 59/19   | 51    | 51    | 51    | 220     |
-| DR3      | 115   | 242   | 115   | 115   | 123/61  | 115   | 115   | 115   | 220     |
-| DR4      | 242   | 242   | 242   | 242   | 250/133 | 242   | 242   | 242   | 220     |
-| DR5      | 242   | ND    | 242   | 242   | 250/250 | 242   | 242   | 242   | 220     |
-| DR6      | 242   | ND    | 242   | ND    | 250/250 | 242   | ND    | 242   | 220     |
-| DR7      | 242   | ND    | ND    | ND    | 250/250 | 242   | ND    | 242   | 220     |
-| DR8      | ND    | 53    | 53    | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR9      | ND    | 129   | 129   | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR10     | ND    | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR11     | ND    | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR12     | ND    | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR13     | ND    | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR14     | ND    | ND    | ND    | ND    | ND      | ND    | ND    | ND    | ND      |
-| DR15     | ND    | ND    | ND    | ND    | ND      | ND    | ND    | ND    | ND      |
+| Datarate | EU868 | US915 | AU915 | LA915 | KR920 | AS923   | IN865 | CN470 | EU433 | ISM2400 |
+| -------- | :-:   | :-:   | :-:   | :-:   | :-:   | :-:     | :-:   | :-:   | :-:   | :-:     |
+| DR0      | 51    | 11    | 51    | 51    | 51    | 59/ND   | 51    | 51    | 51    | 59      |
+| DR1      | 51    | 53    | 51    | 51    | 51    | 59/ND   | 51    | 51    | 51    | 115     |
+| DR2      | 51    | 125   | 51    | 51    | 51    | 59/19   | 51    | 51    | 51    | 220     |
+| DR3      | 115   | 242   | 115   | 115   | 115   | 123/61  | 115   | 115   | 115   | 220     |
+| DR4      | 242   | 242   | 242   | 242   | 242   | 250/133 | 242   | 242   | 242   | 220     |
+| DR5      | 242   | ND    | 242   | 242   | 242   | 250/250 | 242   | 242   | 242   | 220     |
+| DR6      | 242   | ND    | 242   | 242   | ND    | 250/250 | 242   | ND    | 242   | 220     |
+| DR7      | 242   | ND    | ND    | ND    | ND    | 250/250 | 242   | ND    | 242   | 220     |
+| DR8      | ND    | 53    | 53    | 53    | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR9      | ND    | 129   | 129   | 129   | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR10     | ND    | 242   | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR11     | ND    | 242   | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR12     | ND    | 242   | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR13     | ND    | 242   | 242   | 242   | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR14     | ND    | ND    | ND    | ND    | ND    | ND      | ND    | ND    | ND    | ND      |
+| DR15     | ND    | ND    | ND    | ND    | ND    | ND      | ND    | ND    | ND    | ND      |
 
 **Remarks**      
 _`ND`_ Data rate not defined    
+_`LA915`_ has the same packet sizes as _`AU915`_ (no uplink dwell time limit)    
 For _`AS923`_ first value is DwellTime = disabled, second value is DwellTime enabled    
 
 

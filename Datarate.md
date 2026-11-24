@@ -4,6 +4,7 @@
 | Region        | SF - BW         | SF - BW         | SF - BW         | SF - BW         | SF - BW         |
 | AS923         | SF12 - BW125    | SF11 - BW125    | SF10 - BW125    | SF9  - BW125    | SF8  - BW125    |
 | AU915         | SF12 - BW125    | SF11 - BW125    | SF10 - BW125    | SF9  - BW125    | SF8  - BW125    |
+| LA915         | SF12 - BW125    | SF11 - BW125    | SF10 - BW125    | SF9  - BW125    | SF8  - BW125    |
 | CN470         | SF12 - BW125    | SF11 - BW125    | SF10 - BW125    | SF9  - BW125    | SF8  - BW125    |
 | CN779         | SF12 - BW125    | SF11 - BW125    | SF10 - BW125    | SF9  - BW125    | SF8  - BW125    |
 | EU433         | SF12 - BW125    | SF11 - BW125    | SF10 - BW125    | SF9  - BW125    | SF8  - BW125    |
@@ -18,6 +19,7 @@
 | Region        | SF - BW         | SF - BW         | SF - BW         | SF - BW         | SF - BW         |
 | AS923         | SF7  - BW125    | SF7  - BW250    | FSK             | RFU             | RFU             |
 | AU915         | SF7  - BW125    | SF8  - BW500    | RFU             | SF12 - BW500    | SF11 - BW500    |
+| LA915         | SF7  - BW125    | SF8  - BW500    | RFU             | SF12 - BW500    | SF11 - BW500    |
 | CN470         | SF7  - BW125    | RFU             | SF12 - BW125    | RFU             | RFU             |
 | CN779         | SF7  - BW125    | SF7  - BW250    | FSK             | RFU             | RFU             |
 | EU433         | SF7  - BW125    | SF7  - BW250    | FSK             | RFU             | RFU             |
@@ -32,6 +34,7 @@
 | Region        | SF - BW         | SF - BW         | SF - BW         | SF - BW         | SF - BW         |
 | AS923         | RFU             | RFU             | RFU             | RFU             | RFU             |
 | AU915         | SF10 - BW500    | SF9  - BW500    | SF8  - BW500    | RFU             | RFU             |
+| LA915         | SF10 - BW500    | SF9  - BW500    | SF8  - BW500    | RFU             | RFU             |
 | CN470         | RFU             | RFU             | RFU             | RFU             | RFU             |
 | CN779         | RFU             | RFU             | RFU             | RFU             | RFU             |
 | EU433         | RFU             | RFU             | RFU             | RFU             | RFU             |
@@ -46,6 +49,7 @@
 | Region        | SF - BW         |
 | AS923         | RFU             |
 | AU915         | RFU             |
+| LA915         | RFU             |
 | CN470         | RFU             |
 | CN779         | RFU             |
 | EU433         | RFU             |
@@ -56,6 +60,9 @@
 | ISM2400       | RFU             |
 
 ----
+
+**REMARK**    
+> LA915 uses the AU915 data rates (unofficial Latin America plan, no uplink dwell time limit). DR7 (LR-FHSS) is not listed, as for AU915.    
 
 **REMARK**    
 > **`CN779-787 devices may not be produced, imported or installed after 2021-01-01; deployed devices may continue to operate through their normal end-of-life.`**    
