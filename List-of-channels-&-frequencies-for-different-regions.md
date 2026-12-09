@@ -157,21 +157,6 @@ Downlink RX1: 923300000 + 600000 x (uplink channel % 8). RX2: 923300000, DR8 (SF
 | 23 | 474900000 | 47 | 479700000 | 71 | 484500000 | 95 | 489300000 |
 
 ---
-### China 779MHz
-### CN779
-
-| Channel | Frequency |
-| :---: | :---: |
-| 0 | 779500000 |
-| 1 | 779700000 |
-| 2 | 779900000 |
-
-----
-
-**REMARK**    
-> **`CN779-787 devices may not be produced, imported or installed after 2021-01-01; deployed devices may continue to operate through their normal end-of-life.`**    
-
----
 ### Europe 433MHz
 ### EU433
 

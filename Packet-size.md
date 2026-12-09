@@ -27,10 +27,4 @@ _`ND`_ Data rate not defined
 _`LA915`_ has the same packet sizes as _`AU915`_ (no uplink dwell time limit)    
 For _`AS923`_ first value is DwellTime = disabled, second value is DwellTime enabled    
 
-
-----
-
-**REMARK**    
-> **`CN779-787 devices may not be produced, imported or installed after 2021-01-01; deployed devices may continue to operate through their normal end-of-life.`**    
-
 ----

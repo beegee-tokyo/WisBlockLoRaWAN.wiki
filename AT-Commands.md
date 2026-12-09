@@ -6,7 +6,8 @@ The WisBlockLoRaWAN library contains an AT command interface (class `WisBlockLoR
 
 This document follows the layout of the [RUI3 AT Command Manual](https://docs.rakwireless.com/product-categories/software-apis-and-libraries/rui3/at-command-manual/). The C++ API is described in [WisBlockLoRaWAN-API](WisBlockLoRaWAN-API.md).
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _**Not every RUI3 command exists here.** Only the commands listed in this manual are implemented. Everything else, for example `AT+JN1DL`, `AT+RX2DR`, `AT+PNM`, `AT+DCS`, `AT+CHE`, `AT+CHS`, `AT+BAT` or the `AT+P*` single parameter P2P commands, answers with `AT_ERROR`. See [RUI3 commands that are not implemented](#rui3-commands-that-are-not-implemented)._
 
@@ -28,7 +29,8 @@ The AT commands have the standard format `AT+XXX`, with `XXX` denoting the comma
 - `AT+XXX=?` is used to get the value of a given command, for example, `AT+BAND=?`.
 - `AT+XXX=<value>` is used to provide a value to a command, for example, `AT+CFM=1`.
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _The RUI3 help form `AT+XXX?` is **not implemented**. It returns `AT_ERROR`. `AT?` and `ATE` do not exist either._
 
@@ -41,7 +43,8 @@ AT+XXX=<value><CR><LF>
 <Status><CR><LF>
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`<CR>` stands for “carriage return” and `<LF>` stands for “line feed”._
 - _Commands are terminated by `<CR>` or `<LF>`. Empty lines are ignored._
@@ -62,7 +65,8 @@ The possible status codes are:
 
 The RUI3 status codes `AT_BUSY_ERROR`, `AT_TEST_PARAM_OVERFLOW`, `AT_NO_CLASSB_ENABLE` and `AT_RX_ERROR` are **never** returned by this library.
 
-## _ℹ️ INFO_
+_**ℹ️ INFO**_
+
 ----
 _Commands starting with `ATC+` are application defined custom commands, see [Custom AT Commands](#custom-at-commands)._
 
@@ -182,7 +186,8 @@ This command is used to trigger a reset on the module.
 | ------- | --------------- | ------------ | ----------- |
 | `ATZ` | - | No return value and return code. The module resets. | - |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _On RAK4631 and RAK3312 the MCU is reset immediately, no status is printed. On RAK11310 no reset is done and `OK` is returned._
 
@@ -209,7 +214,8 @@ ATR
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _`AT_ERROR` is returned, preceded by the text `no factory backup saved yet - run AT+FACTORY first`, if no factory backup exists. The configuration is not changed in that case._
 
@@ -257,7 +263,8 @@ AT+VER=RUI_comp_1.0.0_RAK4631
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The string contains the version of the **WisBlockLoRaWAN library**, not of a RUI3 firmware. `<board>` is `RAK4631`, `RAK3312` or `RAK11310`._
 
@@ -283,7 +290,8 @@ rak4630
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The value is printed **without** the `AT+HWMODEL=` prefix. It is `rak4630` (nRF52840), `rak3112` (ESP32-S3) or `rak11310` (RP2040)._
 
@@ -309,7 +317,8 @@ nrf52840
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The value is printed **without** the `AT+HWID=` prefix. It is `nrf52840`, `esp32-s3` or `rp2040`._
 
@@ -335,7 +344,8 @@ AT+ALIAS=RAK
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT_PARAM_ERROR` is returned when the string is longer than 16 characters._
 
@@ -363,7 +373,8 @@ AT+FIRMWAREVER=MyFW_1.2
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The maximum is 31 characters. RUI3 documents 32._
 
@@ -394,7 +405,8 @@ JOINSTATE=2
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _`REGION=` shows the **internal** `WisBlockRegion` number (13 = EU433, 0 = EU868, 1 = US915, ...), **not** the RUI3 band number of `AT+BAND`. Use `AT+BAND=?` to read the RUI3 band number._
 
@@ -402,7 +414,8 @@ _`JOINSTATE=` is the number of `WisBlockJoinState`: 0 = idle, 1 = in progress, 2
 
 ----
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _In LoRaWAN mode the output contains `MODE`, `REGION`, `CLASS`, `ADR`, `MASK` (4 hex digits) and `JOINSTATE`. In P2P mode it contains `MODE=LORA_P2P`, `FREQ`, `SF`, `BW` (bandwidth index), `CR` (coding rate index) and `CAD`._
 
@@ -420,7 +433,8 @@ This command restarts the device into the bootloader for firmware upload.
 | ------- | --------------- | ------------ | ----------- |
 | `AT+BOOT` | - | - | - (the device restarts) |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _RAK4631: the device restarts into the UF2 bootloader and shows up as a USB drive._
 
@@ -456,7 +470,8 @@ AT+LOWPOWER=1
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _RUI3 commands `AT+SLEEP`, `AT+LPM` and `AT+LPMLVL` do not exist here._
 
@@ -480,7 +495,8 @@ This command writes the current settings to the user slot. Without `AT+SAVE` all
 | ------- | --------------- | ------------ | ----------- |
 | `AT+SAVE` | - | - | OK<br/>`AT_ERROR` |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Multicast groups are never saved._
 
@@ -498,7 +514,8 @@ This command reloads the user slot and discards all unsaved changes.
 | ------- | --------------- | ------------ | ----------- |
 | `AT+RESTORE` | - | - | OK<br/>`AT_ERROR` |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT_ERROR` is returned when nothing was saved before. The defaults are loaded in that case._
 
@@ -516,7 +533,8 @@ This command copies the **current** configuration into the factory slot and then
 | ------- | --------------- | ------------ | ----------- |
 | `AT+FACTORY` | - | - | OK<br/>`AT_ERROR` |
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _The MCU resets right after `OK` was sent (RAK4631, RAK3312)._
 
@@ -530,7 +548,8 @@ _Use `ATR` to bring a device back to this factory backup._
 
 This section describes the commands related to the activation of the end device. EUIs and keys are MSB first.
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _All keys and IDs can be **read back in plain text**, including `AT+APPKEY`, `AT+NWKSKEY` and `AT+APPSKEY`. This is intentional and identical to RUI3, as long as no password is set. With a password set (see [Password Protection](#password-protection)) the queries of `AT+DEVEUI`, `AT+APPEUI` / `AT+JOINEUI`, `AT+APPKEY`, `AT+DEVADDR`, `AT+NWKSKEY`, `AT+APPSKEY` and `AT+LSTMULC` return `AT_ACCESS_ERROR` until the password is sent. Setting the values returns `AT_ACCESS_ERROR` as well._
 
@@ -560,7 +579,8 @@ AT+DEVEUI=1122334455667788
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT_PARAM_ERROR` is returned when the value is not exactly 16 hex digits._
 
@@ -591,7 +611,8 @@ AT+APPEUI=010203040506070809
 AT_PARAM_ERROR
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The query of `AT+JOINEUI=?` also prints the tag `AT+APPEUI=`._
 
@@ -617,7 +638,8 @@ AT+APPKEY=01020AFBA1CD4D20010230405A6B7F88
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT_PARAM_ERROR` is returned when the value is not exactly 32 hex digits._
 
@@ -647,7 +669,8 @@ AT+DEVADDR=01020A0B
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _After an OTAA join the query returns the **address the network assigned** (`00000000` before the first join)._
 
@@ -701,7 +724,8 @@ OK
 
 This section describes the optional password protection for **reading and changing** the LoRaWAN credentials and keys. It is a command set of this library, it does not exist in RUI3.
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _By default there is **no password** and nothing is protected, the behavior is the same as without these commands._
 
@@ -743,7 +767,8 @@ AT+APPKEY=?
 AT_ACCESS_ERROR
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT_PARAM_ERROR` is returned when the password is shorter than 4 or longer than 32 characters, or contains a space or a character that is not printable ASCII._
 
@@ -776,7 +801,8 @@ AT+APPKEY=01020AFBA1CD4D20010230405A6B7F88
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT_ACCESS_ERROR` is returned for a wrong password. After 5 wrong passwords in a row the line `too many wrong passwords, try again later` and `AT_ACCESS_ERROR` are returned for every attempt in the next 30 seconds, also after a reset or a power cycle (the first attempt is possible 30 seconds after the start). The count is cleared by the right password and written to the flash only when it changes, at most 5 times in a row of wrong passwords._
 
@@ -821,13 +847,15 @@ AT+PASSDEL
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The device must be unlocked (`AT_ACCESS_ERROR` otherwise). Without a password the line `no password set` and `AT_ERROR` are returned._
 
 ----
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _This protects the AT interface only, against someone who can type AT commands. It does **not** protect against reading the flash with a debugger or a flash dump (the keys are stored unencrypted), against listening to the serial line (the password is sent unencrypted), against the API of the library in your own code, or against someone who flashes other firmware. If the flash file system is damaged and formatted at the start, the password is deleted together with all other settings. `ATZ` (reset) and `AT+SAVE` are not protected: they do not change or show the credentials, and a reset does not clear the pause after wrong passwords._
 
@@ -861,7 +889,8 @@ AT+CFM=1
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The default value is **0**. Any value other than `0` is treated as `1`._
 
@@ -898,7 +927,8 @@ AT+JOIN=0:0:10:8
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _This is an asynchronous command. `OK` means that the device started to join. The result is reported through the join callback of the application (in the `ATCommandInterface` example as `+EVT:JOINED` and `+EVT:JOIN_FAILED`), or can be read with `AT+NJS=?`._
 
@@ -910,7 +940,8 @@ _The query returns `1` in the first field if the device is joined **or** a join 
 
 ----
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _`AT+JOIN=1` always restarts the attempt counter. Do not send it again while a join is running._
 
@@ -942,7 +973,8 @@ AT+NJM=0
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The default value is **1** (OTAA). `0` = ABP, any other value selects OTAA._
 
@@ -970,7 +1002,8 @@ AT+NJS=1
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`1` = joined, `0` = not joined._
 
@@ -995,7 +1028,8 @@ AT+SEND=12:112233
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`<port>`: 1 - 223. Port 0 is refused._
 
@@ -1031,7 +1065,8 @@ AT+FPENDING=0
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The default value is **1**. Disable it if the duty cycle budget cannot afford the extra uplink._
 
@@ -1065,7 +1100,8 @@ AT+ADR=0
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The default value is **1**._
 
@@ -1075,7 +1111,8 @@ _The query returns the **requested** state._
 
 ----
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _While ADR is off, the device refuses the data rate and TX power part of `LinkADRReq` MAC commands. Old network servers may log this as invalid data rate / TX power, this is expected. The channel mask part is still accepted._
 
@@ -1112,7 +1149,8 @@ AT+CLASS=B,S2
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The class can only change on a joined device. A request before the join is stored and applied automatically after the join, `OK` is returned in both cases._
 
@@ -1146,7 +1184,8 @@ AT+DR=2
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The value is not range checked by the command. If the data rate is not valid for the enabled channels yet, the line `PENDING - not yet valid for the currently enabled channels, will retry automatically` is printed before `OK`._
 
@@ -1181,7 +1220,8 @@ AT+TXP=0
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _The value is stored, but it has **no effect on the radio**. The public LoRa Basics Modem API has no call to set a fixed TX power, the power follows the network (ADR) and the region defaults. Do not use it to reduce the output power._
 
@@ -1210,7 +1250,8 @@ AT+SEND=3:12341234
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`0` = disabled<br/>`1` = a LinkCheck request is added to the next uplink only, then the mode goes back to 0<br/>`2` = a LinkCheck request is added to every uplink._
 
@@ -1232,7 +1273,8 @@ This command requests the network time (DeviceTimeReq). The request is sent with
 | ------- | --------------- | ------------ | ----------- |
 | `AT+TIMEREQ` | - | - | OK |
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Unlike RUI3, `AT+TIMEREQ=0/1` and `AT+LTIME` do not exist, the command is only run without parameter._
 
@@ -1284,7 +1326,8 @@ AT+LBTRSSI=-80
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _Selecting a region does **not** load a region specific threshold. Every region starts with the generic default of -80 dBm. If a certification needs another value, set it here._
 
@@ -1335,7 +1378,8 @@ AT+PGSLOT=1
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _The default value is 0. **Periodicity** = 0 means a ping slot about every second, **Periodicity** = 7 every 128 seconds._
 
@@ -1365,7 +1409,8 @@ AT+BFREQ=3, 434.665
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Read only. The format differs from RUI3 (`BCON: 3, 869.525`). Before a beacon was received the values are `0, 0.000`._
 
@@ -1391,7 +1436,8 @@ AT+BTIME=1226592311
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Read only. `0` if no beacon was received yet. `AT+BGW` is not implemented._
 
@@ -1425,7 +1471,8 @@ AT+MASK=0001
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Only US915, AU915, LA915, CN470 and CN470 RP1.0 use the mask. In all other regions the command returns `OK` but has no effect and the query returns the mask that is active in the stack._
 
@@ -1463,7 +1510,8 @@ AT+BAND=0
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _0: EU433, 1: CN470, 2: RU864, 3: IN865, 4: EU868, 5: US915, 6: AU915, 7: KR920, 8: AS923-1, 9: AS923-2, 10: AS923-3, 11: AS923-4, 12: LA915, 13: WW2G4 (2.4 GHz, library addition, not a RUI3 band)._
 
@@ -1481,7 +1529,8 @@ _If you are using US915 with an 8-channel gateway on channels 8 - 15, use `AT+MA
 
 ----
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _The region can only be changed **before the device has joined**. Afterwards the change is refused by the stack, although `OK` is still returned by the command. Save with `AT+SAVE` and reset the device to start with the new region._
 
@@ -1512,7 +1561,8 @@ AT+ADDMULC=C:11223344:11223344556677881122334455667788:1122334455667788112233445
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Class B and Class C use the same command input parameters. The periodicity is required even for Class C, otherwise `AT_PARAM_ERROR` is returned._
 
@@ -1543,7 +1593,8 @@ AT+RMVMULC=11223344
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _You can only remove a group whose DevAddr was added before. Otherwise `AT_ERROR` is returned, preceded by the text `no multicast group configured with this DevAddr`._
 
@@ -1569,7 +1620,8 @@ C:11223344:11223344556677881122334455667788:11223344556677881122334455667788:434
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _The keys are shown in plain text, as in RUI3, unless a password is set and was not sent (then `AT_ACCESS_ERROR`, see [Password Protection](#password-protection)). Only the groups that are in use are listed. Without a group only `OK` is returned._
 
@@ -1636,7 +1688,8 @@ AT+PSEND=48656C6C6F
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Both ends of a link must use the same frequency, bit rate, frequency deviation, RX bandwidth, preamble length and sync word. The RX bandwidth should be at least bit rate + 2 x frequency deviation (50000 + 2 x 25000 = 100000, so 117300 fits)._
 
@@ -1673,7 +1726,8 @@ AT+NWM=2
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _The default value is **1** (LoRaWAN)._
 
@@ -1779,7 +1833,8 @@ AT+PCR=0
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _**`AT+PCR` counts from 0, the `<cr>` field of `AT+P2P` counts from 1.** `AT+PCR=0` and `AT+P2P=...:1:...` both select 4/5. The bandwidth index is the same in `AT+PBW` and `AT+P2P`._
 
@@ -1858,13 +1913,15 @@ AT+P2P=868000000:7:0:1:8:14
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _**The bandwidth and coding rate are indexes, not kHz values.** RUI3 uses `125` / `250` / `500` for the bandwidth and `0` - `3` for the coding rate in `AT+P2P`. Here `AT+P2P=868000000:7:125:1:8:14` is rejected with `AT_PARAM_ERROR` because the bandwidth index is above 9 (above 13 on an LR2021). The bandwidth index is the same as in `AT+PBW`. **The coding rate is not**: `<cr>` counts from 1 (1 = 4/5 ... 4 = 4/8), `AT+PCR` counts from 0._
 
 ----
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Parameters that are left out (from the end of the list) are replaced by the defaults SF 7, BW index 0, CR index 1, preamble 8 and 14 dBm. They are **not** kept at their previous value. The only check is that the frequency is not 0._
 
@@ -1942,7 +1999,8 @@ AT+CAD=1
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _Unlike RUI3, this command is not a one-shot CAD. A one-shot CAD is only available in the C++ API (`startP2PCad()`)._
 
@@ -1968,7 +2026,8 @@ AT+RXBOOST=0
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _The default is **1** (boosted gain on)._
 
@@ -1993,7 +2052,8 @@ AT+PSEND=48656C6C6F
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _`<payload>`: even number of hex digits, 1 - 255 bytes._
 
@@ -2025,7 +2085,8 @@ AT+PRECV=5000
 OK
 ```
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _**`0` means continuous receive.** The RUI3 values `65533`, `65534` and the RUI3 `AT+PRECV=?` query are not supported. A received packet is reported by the P2P RX callback (`+EVT:PRXDONE` in the `ATCommandInterface` example), the payload is delivered to the application only._
 
@@ -2055,7 +2116,8 @@ AT+PRECVDC=10:40
 OK
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _`AUTO:<txPreambleSymbols>` calculates the timing for the **transmitter's** preamble length. This is the preferred form. `AUTO` alone uses the preamble length of this device, which usually differs from the transmitter's._
 
@@ -2065,7 +2127,8 @@ _Send `AT+PRECV=0` or use the API `stopP2PReceive()` to leave the duty cycle mod
 
 ----
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _`rxTime + sleepTime` must stay below the preamble duration of the transmitter, otherwise packets can be missed while the radio sleeps. In real hardware tests more margin was needed than the datasheet formula suggests, so verify the values on your own link._
 
@@ -2099,7 +2162,8 @@ ATC+LED=7
 AT_PARAM_ERROR
 ```
 
-## _💡 NOTE_
+_**💡 NOTE_
+
 ----
 _The handler receives `nullptr` for the bare command, the string `?` for a query, and the text after the `=` for a set command. The text is not split, the handler has to parse it._
 
@@ -2125,7 +2189,8 @@ The AT interface itself does **not** print asynchronous events. Results of joins
 | P2P RX | `+EVT:PRXDONE=<length>,<rssi>,<snr>` | A P2P packet was received. The payload is **not** printed. |
 | P2P CAD | `+EVT:CAD=<0, 1 or 2>` | 0 = clear, 1 = channel activity detected, 2 = error. |
 
-## _ℹ️ INFO_
+_**ℹ️ INFO_
+
 ----
 _These lines differ from the RUI3 events (`+EVT:JOINED`, `+EVT:TX_DONE`, `+EVT:RX_1:<rssi>:<snr>:UNICAST:<port>:<payload>`, `+EVT:RXP2P:...`). Change the callbacks of your sketch if your host software expects the RUI3 format._
 

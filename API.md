@@ -1,6 +1,7 @@
 # WisBlockLoRaWAN API
 
-## _ℹ️ INFO_
+_**ℹ️ INFO**_
+
 ----
 _This document describes every function, data type and callback of the **WisBlockLoRaWAN** Arduino library that is accessible from application level. It follows the layout of the [RUI3 LoRaWAN API](https://docs.rakwireless.com/product-categories/software-apis-and-libraries/rui3/lorawan) documentation, so RUI3 users can find the equivalent call quickly._
 
@@ -70,7 +71,8 @@ enum WisBlockRUI3Band : uint8_t
 };
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _**Two region enumerations exist in the library.** `WisBlockRUI3Band` (above) is the one for application code. `WisBlockRegion` is the internal numbering that mirrors the LoRa Basics Modem (SWL2001) order and is what `lora.getConfig().lorawan.region` holds. Use `wisblockRUI3BandToRegion()` / `wisblockRegionToRUI3Band()` ([Helper Functions](#helper-functions)) to convert between them. Before the change described in the Creation Log (*RUI3 band numbering for setRegion/getRegion*) the API and the AT commands used different numberings, which was an easy source of confusion._
 
@@ -109,7 +111,8 @@ enum WisBlockRegion : uint8_t
 };
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _**EU433** is not part of Semtech's current LoRa Basics Modem anymore. The library ships its own EU433 region (`region_eu_433.c/.h/_defs.h`) based on the LoRaWAN Regional Parameters **RP002-1.0.4** defaults:_
 
@@ -532,7 +535,8 @@ Class B ping slot periodicity (0 - 7). Ignored for Class C, but still expected b
 uint8_t periodicity
 ```
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Unlike the OTAA/ABP keys, the multicast session keys **can be read back** in plaintext with `getMulticastGroup()` and `AT+LSTMULC=?`. This is intentional and matches RUI3's `AT+LSTMULC` behavior (see Creation Log, entry 2026-09-25)._
 
@@ -864,7 +868,8 @@ lora.onJoinFailed(callback);
 | **Function** | `void onJoinFailed(LoRaWANEngine::JoinFailedCb cb)` |
 | **Parameters** | **cb** - the callback function |
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _Do **not** call `lora.join()` from this callback. The library already retries on its own (LoRa Basics Modem's own back-off, or the interval and maximum set with `setJoinReattemptInterval()` / `setMaxJoinAttempts()`). Calling `join()` resets the attempt counter, so `maxJoinAttempts` is never reached, and it races the library's scheduled retry (Creation Log, entry 2026-09-17 *AT+JOIN parameters*)._
 
@@ -1799,7 +1804,8 @@ lora.setLbtThreshold(-80);
 | **Returns** | bool |
 | **Return Values** | **TRUE** success<br/>**FALSE** the stack refused the request |
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 Selecting a region (KR920, AS923 for Japan) does **not** apply a region specific threshold. Every region uses LoRa Basics Modem's generic default of -80 dBm. If your certification needs another value, set it here (Creation Log, entry 2026-09-20).
 
@@ -1838,7 +1844,8 @@ lora.join();
 | --- | --- |
 | **Function** | `void join()` |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 -----
 _`join()` is **asynchronous** and returns nothing. The result is reported through `onJoinSuccess()` / `onJoinFailed()`, or poll `isJoined()` and `joinState()`._
 
@@ -1846,7 +1853,8 @@ _A failed OTAA join is retried automatically. With the defaults (interval 8 s, u
 
 ----
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 -----
 _`join()` always restarts the attempt counter. Never call it from `onJoinFailed()`._
 
@@ -1942,7 +1950,8 @@ lora.setAutoJoin(true);
 | **Function** | `void setAutoJoin(bool enabled)` |
 | **Parameters** | **enabled** - TRUE = auto join, FALSE = manual (default) |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Pure configuration. It does not start the engine or a join itself. It is evaluated when the engine starts, so it is normally combined with `saveConfig()`. `bool getAutoJoin() const` returns the value._
 
@@ -1981,7 +1990,8 @@ lora.setJoinReattemptInterval(30);
 | **Function** | `void setJoinReattemptInterval(uint8_t seconds)` |
 | **Parameters** | **seconds** - 7 to 255. Values outside are clamped, not rejected. Default 8. |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`uint8_t getJoinReattemptInterval() const` returns the (clamped) value. Takes effect with the next `join()` or retry._
 
@@ -2000,7 +2010,8 @@ lora.setMaxJoinAttempts(5);
 | **Function** | `void setMaxJoinAttempts(uint8_t attempts)` |
 | **Parameters** | **attempts** - 0 to 255. `0` = retry forever (default). |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _When the limit is reached, retrying stops and `joinState()` returns `WISBLOCK_JOIN_GAVE_UP`. `onJoinFailed()` is still called for every single failed attempt. `uint8_t getMaxJoinAttempts() const` returns the value._
 
@@ -2021,7 +2032,8 @@ lora.sendLoRaWAN(port, data, length);
 | **Returns** | bool |
 | **Return Values** | **TRUE** the uplink was **queued** (or deferred, see below)<br/>**FALSE** not joined, invalid port, `NULL` data with `length` > 0, payload not accepted, or a deferred send is already waiting |
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _`TRUE` means *accepted*, **not** transmitted. Use `onLoRaWANTxFinished()` (transmission) and `onLoRaWANRxFinished()` (downlink)._
 
@@ -2029,7 +2041,8 @@ _LoRa Basics Modem holds **one** pending uplink. If a send is still in flight (a
 
 ----
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Confirmed or unconfirmed depends on `setConfirmedUplinks()`. An empty uplink (length 0, valid port) is a legal way to open a receive window and fetch a pending downlink._
 
@@ -2070,7 +2083,8 @@ lora.setFetchPendingDownlinks(false);
 | **Function** | `void setFetchPendingDownlinks(bool enabled)` |
 | **Parameters** | **enabled** - TRUE (default) or FALSE |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Disable it if your duty cycle budget cannot afford the extra uplink. `WisBlockRxResult::fpending` still reports the bit. Class B and C do not need it. `bool getFetchPendingDownlinks() const` returns the value._
 
@@ -2117,7 +2131,8 @@ lora.setLinkCheckMode(2);
 | **Function** | `void setLinkCheckMode(uint8_t mode)` |
 | **Parameters** | **mode** - `0` disabled<br/>`1` request on the next uplink only, then back to 0<br/>`2` request on every uplink |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Evaluated inside `sendLoRaWAN()`, so it works for the API and the AT layer alike. `uint8_t getLinkCheckMode() const` returns the mode._
 
@@ -2135,7 +2150,8 @@ lora.requestDeviceTime();
 | --- | --- |
 | **Function** | `void requestDeviceTime()` |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The request is sent with the next uplink._
 
@@ -2158,7 +2174,8 @@ lora.setPingSlotPeriodicity(3);
 | **Returns** | bool |
 | **Return Values** | **TRUE** accepted by the stack<br/>**FALSE** refused by the stack |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`uint8_t getPingSlotPeriodicity() const` returns the value._
 
@@ -2199,7 +2216,8 @@ uint32_t t = lora.getBeaconTime();
 | **Function** | `uint32_t getBeaconTime() const` |
 | **Returns** | GPS seconds, `0` if no beacon was received yet |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _`AT+BGW` (gateway info from the beacon) is not implemented._
 
@@ -2224,7 +2242,8 @@ lora.setMulticastGroup(groupId, deviceClass, devAddr, nwkSKey, appSKey, frequenc
 | **Returns** | bool |
 | **Return Values** | **TRUE** group configured and session started<br/>**FALSE** invalid ID/class, device not in that class, or the stack rejected the configuration (for example a frequency outside the region) |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _A log message like `INVALID FREQUENCY = 916800000` together with a failing group configuration means the frequency does not belong to the active band, e.g. a US915 frequency while EU433 is active. For EU433 use a frequency between 433.05 and 434.79 MHz, e.g. the RX2 frequency 434665000._
 
@@ -2453,7 +2472,8 @@ lora.sendP2P(data, length);
 | **Returns** | bool |
 | **Return Values** | **TRUE** the transmission was started<br/>**FALSE** the transmission could not be started |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The end of the transmission is reported through `onP2PTxFinished()`. If CAD is enabled the packet is only sent on a clear channel._
 
@@ -2547,7 +2567,8 @@ lora.startP2PReceiveDutyCycle(rxTimeMs, sleepTimeMs);
 | **Function** | `void startP2PReceiveDutyCycle(uint32_t rxTimeMs, uint32_t sleepTimeMs)` |
 | **Parameters** | **rxTimeMs** - length of each RX phase in ms<br/>**sleepTimeMs** - length of each sleep phase in ms |
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 _`rxTimeMs + sleepTimeMs` must stay below the **transmitter's** preamble duration, otherwise a packet can pass unnoticed while the radio sleeps. Use `computeP2PRxDutyCycleTiming()` for a starting value and verify it on your link. Call `stopP2PReceive()` to cancel._
 
@@ -2569,7 +2590,8 @@ lora.computeP2PRxDutyCycleTiming(rxMs, sleepMs);
 | **Returns** | bool |
 | **Return Values** | **TRUE** values computed<br/>**FALSE** the preamble is too short for any usable window (outputs untouched). Use a longer preamble or plain `startP2PReceive()`. |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _The overload without the preamble uses this device's own preamble setting, which usually differs from the transmitter's. Real hardware tests needed more margin than the datasheet formula suggests, treat the result as a starting point._
 
@@ -2696,7 +2718,8 @@ bool ok = lora.saveConfig();
 | **Returns** | bool |
 | **Return Values** | **TRUE** saved<br/>**FALSE** flash write failed |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 _Setters change the live configuration only. Call `saveConfig()` to keep it over a reboot. Multicast groups are never saved._
 
@@ -2770,7 +2793,8 @@ lora.startP2PReceive(0);
 | **Returns** | bool |
 | **Return Values** | **TRUE** a valid saved configuration was loaded by `begin()` (or has been saved since)<br/>**FALSE** the library runs on the built-in defaults |
 
-## _💡 NOTE_
+_**💡 NOTE**_
+
 ----
 - _FALSE after `begin()` means: nothing was ever saved (new device or erased flash), the stored data is damaged, or it was written by an incompatible library version. A normal firmware upload typically keeps the stored configuration, so FALSE is not expected after a plain re-flash._
 - _The value follows the user slot: a successful `saveConfig()` or `restoreFactoryDefaults()` makes it TRUE, `restoreConfig()` sets it to what it returns. Changing a setting does not change it._
@@ -2812,7 +2836,8 @@ void setup()
 
 `WisBlockLoRaAT` is a thin text protocol on top of the same `WisBlockLoRaWAN` object, so AT commands and API calls always stay in sync. The command set follows RUI3 (`AT+BAND`, `AT+NJM`, `AT+JOIN`, `AT+SEND`, ...), see [WisBlockLoRaWAN-AT-Commands](WisBlockLoRaWAN-AT-Commands.md) for the complete command reference. Custom commands use the prefix `ATC+`.
 
-## _ℹ️ INFO_
+_**ℹ️ INFO**_
+
 ----    
 _`AT+BAND` uses the same [WisBlockRUI3Band](#wisblockrui3band) numbering as `setRegion()` / `getRegion()`. `AT+BAND=0` selects EU433._
 
@@ -2945,7 +2970,8 @@ at.addCustomATCommand("LED", "Switch the LED", handler);
 | **Returns** | bool |
 | **Return Values** | **TRUE** registered<br/>**FALSE** null or empty argument, table full, or command already registered |
 
-## _💡 INFO_
+_**💡 INFO**_
+
 ----
 _The handler gets the full upper case command name in `cmd` (one handler can serve several commands) and `args` as follows:_
 
@@ -3024,7 +3050,8 @@ The task can be tuned with defines before the library is built (for example in `
 | `WB_AT_TASK_PRIORITY` | 1 | Priority, the same as `loop()` and the LoRa Basics Modem task. |
 | `WB_AT_TASK_CORE` | core of `loop()` | ESP32 only. `tskNO_AFFINITY` lets FreeRTOS pick the core. |
 
-## _⚠️ WARNING_
+_**⚠️ WARNING**_
+
 ----
 - _The `port` given to `begin()` must be the `Serial` that receives the AT commands._
 - _Only **one** `WisBlockLoRaAT` instance can use it._
@@ -3077,7 +3104,7 @@ WisBlockRUI3Band b = wisblockRegionToRUI3Band(WISBLOCK_REGION_EU433);
 
 Include `WisBlockLoRaWAN_all.h` to get the LoRaWAN API and the AT interface together.
 
-## _⚠️ Migration tips for RUI3 and SX126x-Arduino users_
+_**⚠️ Migration tips for RUI3 and SX126x-Arduino users_
 
 _**Differences to RUI3 that matter when porting code**_
 
